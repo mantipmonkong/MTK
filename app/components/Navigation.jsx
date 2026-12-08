@@ -13,8 +13,8 @@ export default function Navigation({ children }) {
         setIsMobileMenuOpen(false);
     }, [pathname]);
 
-    // Bypass layout for standalone pages like quotation
-    if (pathname === '/quotation') {
+    // Bypass layout for standalone pages like quotation and mobile reminders app
+    if (pathname === '/quotation' || pathname?.startsWith('/reminders')) {
         return <>{children}</>;
     }
 
@@ -58,6 +58,13 @@ export default function Navigation({ children }) {
                     </Link>
                     <Link href="/simulation" className={`menu-item ${pathname?.startsWith('/simulation') ? 'active' : ''}`}>
                         <i className="fa-solid fa-layer-group"></i> รวมอื่นๆ
+                    </Link>
+
+                    <div style={{ margin: '14px 16px 6px', borderTop: '1px solid rgba(255,255,255,0.12)', paddingTop: '12px', fontSize: '11px', color: '#94a3b8', letterSpacing: '0.04em' }}>
+                        แอพแยกต่างหาก (มือถือ)
+                    </div>
+                    <Link href="/reminders" className="menu-item" style={{ background: 'rgba(99, 102, 241, 0.16)', border: '1px solid rgba(129, 140, 248, 0.3)', borderRadius: '10px', margin: '0 10px' }}>
+                        <i className="fa-solid fa-bell" style={{ color: '#a5b4fc' }}></i> แอพเตือนงานเอกสาร
                     </Link>
                 </div>
             </aside>
